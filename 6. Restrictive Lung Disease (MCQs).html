@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQs on Restrictive Lung Disease</title>
+    <style>
+        :root {
+            --bg-color: #f5f7fa;
+            --container-bg: white;
+            --text-color: #333;
+            --border-color: #ddd;
+            --primary-color: #3498db;
+            --header-color: #2c3e50;
+            --secondary-text: #7f8c8d;
+            --progress-bg: #ecf0f1;
+            --question-bg: #f8f9fa;
+            --option-bg: #fff;
+            --option-hover: #f1f8ff;
+            --option-selected: #d1ecf1;
+            --correct-bg: #d4edda;
+            --correct-border: #28a745;
+            --incorrect-bg: #f8d7da;
+            --incorrect-border: #dc3545;
+            --button-bg: #3498db;
+            --button-hover: #2980b9;
+            --button-disabled: #bdc3c7;
+            --restart-bg: #2ecc71;
+            --restart-hover: #27ae60;
+            --review-bg: #f39c12;
+            --review-hover: #e67e22;
+            --toggle-bg: #ecf0f1;
+            --toggle-slider: white;
+            --toggle-text: #7f8c8d;
+        }
+
+        .dark-mode {
+            --bg-color: #1a1a2e;
+            --container-bg: #16213e;
+            --text-color: #e6e6e6;
+            --border-color: #394867;
+            --primary-color: #4cc9f0;
+            --header-color: #e6e6e6;
+            --secondary-text: #a9a9a9;
+            --progress-bg: #394867;
+            --question-bg: #1f4068;
+            --option-bg: #16213e;
+            --option-hover: #1f4068;
+            --option-selected: #1f4068;
+            --correct-bg: #2d5a2d;
+            --correct-border: #4caf50;
+            --incorrect-bg: #5a2d2d;
+            --incorrect-border: #f44336;
+            --button-bg: #4cc9f0;
+            --button-hover: #3aa8d0;
+            --button-disabled: #5d6d7e;
+            --restart-bg: #2ecc71;
+            --restart-hover: #27ae60;
+            --review-bg: #f39c12;
+            --review-hover: #e67e22;
+            --toggle-bg: #394867;
+            --toggle-slider: #4cc9f0;
+            --toggle-text: #e6e6e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            position: relative;
+        }
+        h1 {
+            color: var(--header-color);
+            margin-bottom: 5px;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+        .author {
+            color: var(--secondary-text);
+            font-style: italic;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .description {
+            color: var(--secondary-text);
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+        .theme-toggle {
+            position: absolute;
+            top: 35px;
+            right: 0;
+            display: flex;
+            align-items: center;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 120px;
+            height: 34px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--toggle-bg);
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--toggle-text);
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 60px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--toggle-slider);
+            transition: .4s;
+            border-radius: 34px;
+            z-index: 1;
+        }
+        .slider-text {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+        }
+        .light-text, .dark-text {
+            transition: opacity 0.3s;
+        }
+        .dark-mode .light-text {
+            opacity: 0.5;
+        }
+        .light-text {
+            opacity: 0.5;
+        }
+        .dark-mode .dark-text {
+            opacity: 1;
+        }
+        .dark-text {
+            opacity: 0.5;
+        }
+        input:checked + .slider:before {
+            transform: translateX(52px);
+        }
+        .progress-container {
+            background: var(--progress-bg);
+            border-radius: 5px;
+            margin-bottom: 20px;
+            position: relative;
+            height: 10px;
+            transition: background-color 0.3s;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.3s ease, background-color 0.3s;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: var(--header-color);
+            transition: color 0.3s;
+        }
+        .question {
+            background: var(--question-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: background-color 0.3s;
+        }
+        .question-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .options {
+            display: grid;
+            grid-gap: 10px;
+        }
+        .option {
+            padding: 12px 15px;
+            background: var(--option-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option:hover {
+            background: var(--option-hover);
+            border-color: var(--primary-color);
+        }
+        .option.selected {
+            background: var(--option-selected);
+            border-color: var(--primary-color);
+        }
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+        }
+        .option.incorrect {
+            background: var(--incorrect-bg);
+            border-color: var(--incorrect-border);
+        }
+        .feedback {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            display: none;
+        }
+        .feedback.correct {
+            background: var(--correct-bg);
+            color: var(--text-color);
+            border: 1px solid var(--correct-border);
+            display: block;
+        }
+        .feedback.incorrect {
+            background: var(--incorrect-bg);
+            color: var(--text-color);
+            border: 1px solid var(--incorrect-border);
+            display: block;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        button {
+            padding: 10px 20px;
+            background: var(--button-bg);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: var(--button-hover);
+        }
+        button:disabled {
+            background: var(--button-disabled);
+            cursor: not-allowed;
+        }
+        .results {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        .score {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--header-color);
+        }
+        .score-value {
+            font-size: 48px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        .restart-btn {
+            margin-top: 20px;
+            background: var(--restart-bg);
+        }
+        .restart-btn:hover {
+            background: var(--restart-hover);
+        }
+        .review-btn {
+            margin-top: 20px;
+            background: var(--review-bg);
+        }
+        .review-btn:hover {
+            background: var(--review-hover);
+        }
+        .review-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--question-bg);
+            border-radius: 8px;
+            display: none;
+        }
+        .review-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--header-color);
+            text-align: center;
+        }
+        .review-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 4px solid var(--incorrect-border);
+            background: var(--container-bg);
+            border-radius: 4px;
+        }
+        .review-question-number {
+            font-weight: bold;
+            color: var(--incorrect-border);
+            margin-bottom: 8px;
+        }
+        .review-question-text {
+            margin-bottom: 10px;
+        }
+        .review-answer {
+            margin-top: 8px;
+            font-weight: bold;
+        }
+        .review-correct {
+            color: var(--correct-border);
+        }
+        .review-explanation {
+            margin-top: 5px;
+            font-style: italic;
+            color: var(--secondary-text);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MCQs on Restrictive Lung Disease</h1>
+            <p class="author">Dr. Samy Salem</p>
+            <p class="description">Test your knowledge of restrictive lung disease: pulmonary function testing, intrinsic vs extrinsic causes, pathophysiology, assessment, and physiotherapy management</p>
+            <div class="theme-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="dark-mode-toggle">
+                    <span class="slider">
+                        <div class="slider-text">
+                            <span class="light-text">Light</span>
+                            <span class="dark-text">Dark</span>
+                        </div>
+                    </span>
+                </label>
+            </div>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="stats">
+            <div>Question: <span id="current-question">1</span>/<span id="total-questions">60</span></div>
+            <div>Score: <span id="score">0</span>/<span id="total-score">60</span></div>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Questions will be inserted here by JavaScript -->
+        </div>
+
+        <div class="navigation">
+            <button id="prev-btn" disabled>Previous</button>
+            <button id="next-btn">Next</button>
+        </div>
+
+        <div id="results" class="results">
+            <div class="score">Your Score: <span class="score-value" id="final-score">0</span>/60</div>
+            <p id="performance-message"></p>
+            <button class="restart-btn" id="restart-btn">Restart Quiz</button>
+            <button class="review-btn" id="review-btn">Review Incorrect Answers</button>
+        </div>
+
+        <div id="review-section" class="review-section">
+            <h2 class="review-title">Questions Answered Incorrectly</h2>
+            <div id="incorrect-questions-list"></div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data extracted from 6. Restrictive Lung Disease (MCQs).pdf
+        const originalQuizData = [
+            {
+                question: "What is the hallmark feature of restrictive lung disease on pulmonary function testing?",
+                options: [
+                    "Decreased Total Lung Capacity (TLC)",
+                    "Increased Total Lung Capacity (TLC)",
+                    "Normal Total Lung Capacity (TLC)",
+                    "Variable Total Lung Capacity (TLC)"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the main problem in restrictive lung disease?",
+                options: [
+                    "\"Getting air OUT\"",
+                    "\"Getting air IN\"",
+                    "Gas exchange at the alveoli",
+                    "Blood flow to the lungs"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which of the following is a key differentiator of restrictive lung disease from obstructive diseases like COPD?",
+                options: [
+                    "Decreased FEV₁/FVC ratio",
+                    "Normal or increased FEV₁/FVC ratio",
+                    "Increased residual volume",
+                    "Decreased FVC"
+                ],
+                answer: 1
+            },
+            {
+                question: "What TLC % predicted indicates mild restrictive pulmonary disease?",
+                options: [
+                    "<50%",
+                    "50-60%",
+                    "60-70%",
+                    "70-80%"
+                ],
+                answer: 3
+            },
+            {
+                question: "What TLC % predicted indicates severe restrictive pulmonary disease?",
+                options: [
+                    "70-80%",
+                    "60-70%",
+                    "50-60%",
+                    "<50%"
+                ],
+                answer: 3
+            },
+            {
+                question: "What does DLCO measure?",
+                options: [
+                    "Total volume after a deep breath",
+                    "Volume of air forced out in the first second",
+                    "How effectively oxygen moves from lungs to blood",
+                    "Speed of air out vs. total amount"
+                ],
+                answer: 2
+            },
+            {
+                question: "Which of the following is an example of intrinsic (intrapulmonary) restrictive lung disease?",
+                options: [
+                    "Scoliosis",
+                    "Pleural effusion",
+                    "Idiopathic pulmonary fibrosis",
+                    "Morbid obesity"
+                ],
+                answer: 2
+            },
+            {
+                question: "Which of the following is an example of extrinsic (extrapulmonary) restrictive lung disease?",
+                options: [
+                    "Sarcoidosis",
+                    "Asbestosis",
+                    "Hypersensitivity pneumonitis",
+                    "Scoliosis"
+                ],
+                answer: 3
+            },
+            {
+                question: "What is the key feature of intrinsic restrictive lung disease?",
+                options: [
+                    "Mechanical restriction of chest expansion",
+                    "Interstitial inflammation and/or fibrosis",
+                    "Respiratory muscle weakness",
+                    "Pleural disease"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which of the following is an occupational/environmental cause of interstitial lung disease?",
+                options: [
+                    "Silicosis",
+                    "Amiodarone",
+                    "Systemic sclerosis",
+                    "Post-COVID-19 ILD"
+                ],
+                answer: 0
+            },
+            {
+                question: "Which drug is associated with drug-induced interstitial lung disease?",
+                options: [
+                    "Amiodarone",
+                    "Aspirin",
+                    "Metformin",
+                    "Atorvastatin"
+                ],
+                answer: 0
+            },
+            {
+                question: "Which of the following is an autoimmune cause of interstitial lung disease?",
+                options: [
+                    "Silicosis",
+                    "Asbestosis",
+                    "Systemic sclerosis",
+                    "Post-TB fibrosis"
+                ],
+                answer: 2
+            },
+            {
+                question: "What is the key feature of extrinsic restrictive lung disease?",
+                options: [
+                    "Interstitial inflammation and/or fibrosis",
+                    "Disorders affecting the chest wall, pleura, respiratory muscles, or neuromuscular control",
+                    "Impaired gas exchange",
+                    "Decreased lung compliance"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the pathophysiology of decreased lung compliance in intrinsic RLD?",
+                options: [
+                    "Interstitial inflammation → collagen deposition → pulmonary fibrosis → thickened alveolar septa",
+                    "Structural deformities → mechanical restriction of chest expansion",
+                    "Neuromuscular weakness → inability to generate adequate inspiratory force",
+                    "Pleural disease → mechanical restriction of lung expansion"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the primary symptom of restrictive lung disease?",
+                options: [
+                    "Chronic productive cough",
+                    "Exertional dyspnoea",
+                    "Hemoptysis",
+                    "Chest pain"
+                ],
+                answer: 1
+            },
+            {
+                question: "What type of crackles are characteristic of interstitial lung disease?",
+                options: [
+                    "Coarse crackles",
+                    "Velcro crackles",
+                    "Wheezes",
+                    "Rhonchi"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is clubbing?",
+                options: [
+                    "Bluish discoloration of skin",
+                    "Swelling of the ankles",
+                    "Redness of the palms",
+                    "Painless bulbous enlargement of fingertips"
+                ],
+                answer: 3
+            },
+            {
+                question: "What is cyanosis?",
+                options: [
+                    "Painless bulbous enlargement of fingertips",
+                    "Bluish discoloration of skin/mucous membranes due to hypoxemia",
+                    "Fine, dry, late-inspiratory crackles",
+                    "Decreased thoracic movement during inspiration"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which of the following is a sign of cor pulmonale?",
+                options: [
+                    "Clubbing",
+                    "Elevated JVP and peripheral edema",
+                    "Velcro crackles",
+                    "Accessory muscle use"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the primary focus of medical treatment for restrictive lung disease?",
+                options: [
+                    "Supportive care",
+                    "Curative treatment",
+                    "Surgical intervention",
+                    "Radiation therapy"
+                ],
+                answer: 0
+            },
+            {
+                question: "Which drug class is indicated for idiopathic pulmonary fibrosis and progressive pulmonary fibrosis?",
+                options: [
+                    "Immunosuppressants",
+                    "Corticosteroids",
+                    "Antifibrotics",
+                    "Biologics"
+                ],
+                answer: 2
+            },
+            {
+                question: "Which drug class is indicated for connective tissue disease-associated ILD?",
+                options: [
+                    "Antifibrotics",
+                    "Immunosuppressants",
+                    "Bronchodilators",
+                    "Diuretics"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the purpose of non-invasive ventilation (NIV) in restrictive lung disease?",
+                options: [
+                    "For nocturnal hypoventilation or ventilatory failure",
+                    "For airway clearance",
+                    "For lung transplantation assessment",
+                    "For vaccination"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the purpose of the 6-Minute Walk Test (6MWT)?",
+                options: [
+                    "Assess respiratory muscle strength",
+                    "Assess functional exercise capacity",
+                    "Assess cough effectiveness",
+                    "Assess quality of life"
+                ],
+                answer: 1
+            },
+            {
+                question: "What does MIP/MEP assess?",
+                options: [
+                    "Functional exercise capacity",
+                    "Cough effectiveness",
+                    "Quality of life",
+                    "Respiratory muscle strength"
+                ],
+                answer: 3
+            },
+            {
+                question: "What does the mMRC Dyspnoea Scale assess?",
+                options: [
+                    "Functional exercise capacity",
+                    "Respiratory muscle strength",
+                    "Symptom burden",
+                    "Quality of life"
+                ],
+                answer: 2
+            },
+            {
+                question: "Which quality of life questionnaire is shorter (20 items)?",
+                options: [
+                    "SGRQ",
+                    "CRDQ",
+                    "HADS",
+                    "Borg Scale"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which quality of life questionnaire is self-administered?",
+                options: [
+                    "SGRQ",
+                    "CRDQ",
+                    "HADS",
+                    "Borg Scale"
+                ],
+                answer: 0
+            },
+            {
+                question: "What does the Shuttle Walk Test assess?",
+                options: [
+                    "Respiratory muscle strength",
+                    "Exercise capacity",
+                    "Cough effectiveness",
+                    "Quality of life"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the purpose of the Hospital Anxiety and Depression Scale (HADS)?",
+                options: [
+                    "Assess exercise capacity",
+                    "Assess cough effectiveness",
+                    "Assess quality of life",
+                    "Assess anxiety and depression"
+                ],
+                answer: 3
+            },
+            {
+                question: "What HADS score requires further evaluation?",
+                options: [
+                    "0-7",
+                    "8 and above",
+                    "15 and above",
+                    "21"
+                ],
+                answer: 1
+            },
+            {
+                question: "What does Peak Cough Flow (PCF) measure?",
+                options: [
+                    "Maximum expiratory flow rate during unassisted, spontaneous cough",
+                    "Maximum inspiratory pressure",
+                    "Functional exercise capacity",
+                    "Quality of life"
+                ],
+                answer: 0
+            },
+            {
+                question: "What PCF value indicates an effective cough?",
+                options: [
+                    ">270 L/min",
+                    "160-270 L/min",
+                    "<160 L/min",
+                    "<100 L/min"
+                ],
+                answer: 0
+            },
+            {
+                question: "What PCF value usually needs cough augmentation?",
+                options: [
+                    ">270 L/min",
+                    "160-270 L/min",
+                    "<160 L/min",
+                    "<100 L/min"
+                ],
+                answer: 2
+            },
+            {
+                question: "What does aPCF > PCF indicate?",
+                options: [
+                    "No benefit from assistance",
+                    "Potential benefit from assistance",
+                    "Normal cough",
+                    "Need for intubation"
+                ],
+                answer: 1
+            },
+            {
+                question: "What does Maximum Insufflation Capacity (MIC) assessment evaluate?",
+                options: [
+                    "Cough effectiveness",
+                    "Air-stacking ability",
+                    "Exercise capacity",
+                    "Quality of life"
+                ],
+                answer: 1
+            },
+            {
+                question: "What does MIC > VC indicate?",
+                options: [
+                    "Good air-stacking ability",
+                    "Poor glottic closure",
+                    "Poor compliance",
+                    "No benefit from air-stacking"
+                ],
+                answer: 0
+            },
+            {
+                question: "What does MIC ≈ VC indicate?",
+                options: [
+                    "Good air-stacking ability",
+                    "Poor glottic closure or poor compliance",
+                    "Large MIC-VC difference",
+                    "Effective cough"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the purpose of nocturnal oximetry?",
+                options: [
+                    "Screening for nocturnal hypoventilation",
+                    "Assess exercise capacity",
+                    "Assess cough effectiveness",
+                    "Assess quality of life"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is a key marker of nocturnal hypoventilation on oximetry?",
+                options: [
+                    "Repetitive desaturations",
+                    "Increased baseline SpO₂",
+                    "Stable SpO₂ throughout the night",
+                    "Increased heart rate only"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the intensity prescription for endurance training in restrictive lung disease?",
+                options: [
+                    "30-40% of peak work rate",
+                    "60-80% of peak work rate",
+                    "90-100% of peak work rate",
+                    "20-30% of peak work rate"
+                ],
+                answer: 1
+            },
+            {
+                question: "What SpO₂ should be maintained during exercise in restrictive lung disease?",
+                options: [
+                    ">95%",
+                    ">90%",
+                    ">88%",
+                    ">80%"
+                ],
+                answer: 2
+            },
+            {
+                question: "What is the intensity prescription for strength training in restrictive lung disease?",
+                options: [
+                    "30-40% of 1RM",
+                    "60-70% of 1RM",
+                    "80-90% of 1RM",
+                    "100% of 1RM"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the intensity prescription for respiratory muscle training (RMT)?",
+                options: [
+                    "10-20% of MIP",
+                    "30-80% of MIP",
+                    "90-100% of MIP",
+                    "20-30% of MIP"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the purpose of air stacking in neuromuscular disease?",
+                options: [
+                    "Improve lung compliance and Maximum Insufflation Capacity (MIC)",
+                    "Improve exercise capacity",
+                    "Improve quality of life",
+                    "Reduce dyspnea"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the mechanism of Mechanical Insufflation-Exsufflation (MI-E)?",
+                options: [
+                    "Generates negative pressure to inflate lungs, then positive pressure to deflate",
+                    "Generates positive pressure to inflate lungs, then rapid shift to negative pressure to create high expiratory flow",
+                    "Generates continuous positive pressure",
+                    "Generates continuous negative pressure"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is Glossopharyngeal Breathing (GPB) also known as?",
+                options: [
+                    "Frog breathing",
+                    "Pursed-lip breathing",
+                    "Diaphragmatic breathing",
+                    "Segmental breathing"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the technique of Glossopharyngeal Breathing (GPB)?",
+                options: [
+                    "Using respiratory muscles to increase lung volume",
+                    "\"Gulping\" small boluses of air into the lungs using the tongue, pharynx, and larynx",
+                    "Using positive pressure to inflate lungs",
+                    "Using negative pressure to inflate lungs"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which of the following is a contraindication to Glossopharyngeal Breathing (GPB)?",
+                options: [
+                    "Tetraplegia",
+                    "Duchenne muscular dystrophy",
+                    "Severe bulbar dysfunction",
+                    "Spinal muscular atrophy"
+                ],
+                answer: 2
+            },
+            {
+                question: "What is the purpose of pursed-lip breathing?",
+                options: [
+                    "Promote diaphragmatic excursion",
+                    "Direct ventilation to specific lung regions",
+                    "Improve collateral ventilation",
+                    "Reduce dynamic airway collapse and improve gas exchange"
+                ],
+                answer: 3
+            },
+            {
+                question: "What is the purpose of diaphragmatic breathing?",
+                options: [
+                    "Reduce dynamic airway collapse",
+                    "Promote diaphragmatic excursion and reduce accessory muscle use",
+                    "Direct ventilation to specific lung regions",
+                    "Improve collateral ventilation"
+                ],
+                answer: 1
+            },
+            {
+                question: "What is the \"4 Ps\" of energy conservation?",
+                options: [
+                    "Prioritise, Plan, Pace, Position",
+                    "Prepare, Perform, Pace, Position",
+                    "Prioritise, Perform, Pace, Posture",
+                    "Plan, Prepare, Perform, Posture"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the primary focus of physiotherapy for chest wall deformities?",
+                options: [
+                    "Airway clearance",
+                    "Cough augmentation",
+                    "Thoracic mobility",
+                    "Respiratory muscle training"
+                ],
+                answer: 2
+            },
+            {
+                question: "What is a key intervention for obesity-related restrictive impairment?",
+                options: [
+                    "Air stacking",
+                    "Weight loss",
+                    "Glossopharyngeal breathing",
+                    "Mechanical insufflation-exsufflation"
+                ],
+                answer: 1
+            },
+            {
+                question: "What should be monitored closely in ILD patients during exercise?",
+                options: [
+                    "Blood pressure only",
+                    "Heart rate only",
+                    "Respiratory rate only",
+                    "SpO₂"
+                ],
+                answer: 3
+            },
+            {
+                question: "What is the recommended duration for endurance training in restrictive lung disease?",
+                options: [
+                    "20-30 minutes continuous or interval",
+                    "5-10 minutes",
+                    "60-90 minutes",
+                    "2 hours"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the recommended frequency for endurance training in restrictive lung disease?",
+                options: [
+                    "3-5 times per week",
+                    "Once per week",
+                    "6-7 times per week",
+                    "2 times per month"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the recommended frequency for strength training in restrictive lung disease?",
+                options: [
+                    "Once per week",
+                    "2-3 times per week",
+                    "5-6 times per week",
+                    "Daily"
+                ],
+                answer: 1
+            },
+            {
+                question: "Which of the following is an airway clearance technique for RLD?",
+                options: [
+                    "Active Cycle of Breathing Techniques (ACBT)",
+                    "Glossopharyngeal breathing",
+                    "Air stacking",
+                    "Threshold IMT"
+                ],
+                answer: 0
+            },
+            {
+                question: "What is the purpose of thoracic manual therapy in restrictive lung disease?",
+                options: [
+                    "Improve FVC, FEV₁, TLC, and chest expansion",
+                    "Improve cough effectiveness",
+                    "Improve exercise capacity",
+                    "Improve quality of life"
+                ],
+                answer: 0
+            }
+        ];
+
+        // Function to shuffle an array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Function to create a randomized version of the quiz data
+        function createRandomizedQuizData() {
+            const randomizedData = [];
+            
+            originalQuizData.forEach(question => {
+                // Create a copy of the original question
+                const randomizedQuestion = {
+                    question: question.question,
+                    options: [...question.options], // Copy options array
+                    originalAnswer: question.answer, // Store original answer index
+                    explanation: question.explanation
+                };
+                
+                // Create an array of indices [0, 1, 2, 3]
+                const indices = [0, 1, 2, 3];
+                
+                // Shuffle the indices
+                shuffleArray(indices);
+                
+                // Create a new options array with shuffled order
+                const shuffledOptions = indices.map(index => question.options[index]);
+                
+                // Find the new position of the correct answer
+                const newAnswerIndex = indices.indexOf(question.answer);
+                
+                // Update the question with shuffled options and new answer
+                randomizedQuestion.options = shuffledOptions;
+                randomizedQuestion.answer = newAnswerIndex;
+                
+                randomizedData.push(randomizedQuestion);
+            });
+            
+            return randomizedData;
+        }
+
+        // Create randomized quiz data
+        let quizData = createRandomizedQuizData();
+
+        // Quiz state variables
+        let currentQuestion = 0;
+        let score = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let incorrectQuestions = [];
+
+        // DOM elements
+        const quizContainer = document.getElementById('quiz-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const currentQuestionEl = document.getElementById('current-question');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const scoreEl = document.getElementById('score');
+        const totalScoreEl = document.getElementById('total-score');
+        const resultsContainer = document.getElementById('results');
+        const finalScoreEl = document.getElementById('final-score');
+        const performanceMessageEl = document.getElementById('performance-message');
+        const restartBtn = document.getElementById('restart-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const reviewSection = document.getElementById('review-section');
+        const incorrectQuestionsList = document.getElementById('incorrect-questions-list');
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const lightText = document.querySelector('.light-text');
+        const darkText = document.querySelector('.dark-text');
+
+        // Initialize quiz
+        function initQuiz() {
+            totalQuestionsEl.textContent = quizData.length;
+            totalScoreEl.textContent = quizData.length;
+            showQuestion();
+            updateProgressBar();
+            
+            // Initialize dark mode based on system preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.body.classList.add('dark-mode');
+                darkModeToggle.checked = true;
+                updateToggleText(true);
+            } else {
+                updateToggleText(false);
+            }
+            
+            // Event listeners
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            restartBtn.addEventListener('click', restartQuiz);
+            reviewBtn.addEventListener('click', showIncorrectQuestions);
+            darkModeToggle.addEventListener('change', toggleDarkMode);
+        }
+
+        // Toggle dark mode
+        function toggleDarkMode() {
+            const isDarkMode = darkModeToggle.checked;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            updateToggleText(isDarkMode);
+        }
+
+        // Update toggle text opacity
+        function updateToggleText(isDarkMode) {
+            if (isDarkMode) {
+                lightText.style.opacity = '0.5';
+                darkText.style.opacity = '1';
+            } else {
+                lightText.style.opacity = '1';
+                darkText.style.opacity = '0.5';
+            }
+        }
+
+        // Show current question
+        function showQuestion() {
+            currentQuestionEl.textContent = currentQuestion + 1;
+            scoreEl.textContent = score;
+            
+            const question = quizData[currentQuestion];
+            let optionsHTML = '';
+            
+            question.options.forEach((option, index) => {
+                let optionClass = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionClass += ' selected';
+                    if (index === question.answer) {
+                        optionClass += ' correct';
+                    } else {
+                        optionClass += ' incorrect';
+                    }
+                }
+                
+                optionsHTML += `
+                    <div class="${optionClass}" data-index="${index}">
+                        ${String.fromCharCode(65 + index)}) ${option}
+                    </div>
+                `;
+            });
+            
+            let feedbackHTML = '';
+            if (userAnswers[currentQuestion] !== null) {
+                const isCorrect = userAnswers[currentQuestion] === question.answer;
+                const correctLetter = String.fromCharCode(65 + question.answer);
+                const correctAnswerText = question.options[question.answer];
+                
+                feedbackHTML = `
+                    <div class="feedback ${isCorrect ? 'correct' : 'incorrect'}">
+                        ${isCorrect ? '✓ Correct!' : '✗ Incorrect!'} 
+                        ${!isCorrect ? `Correct answer: ${correctLetter}) ${correctAnswerText}` : ''}
+                        ${question.explanation ? `<br><br>Explanation: ${question.explanation}` : ''}
+                    </div>
+                `;
+            }
+            
+            quizContainer.innerHTML = `
+                <div class="question">
+                    <div class="question-number">Question ${currentQuestion + 1}/${quizData.length}</div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                    ${feedbackHTML}
+                </div>
+            `;
+            
+            // Add event listeners to options
+            const optionElements = quizContainer.querySelectorAll('.option');
+            optionElements.forEach(option => {
+                option.addEventListener('click', selectOption);
+            });
+            
+            // Update navigation buttons
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === quizData.length - 1 ? 'Finish Quiz' : 'Next';
+        }
+
+        // Select an option
+        function selectOption(e) {
+            if (userAnswers[currentQuestion] !== null) return; // Already answered
+            
+            const selectedOption = e.currentTarget;
+            const selectedIndex = parseInt(selectedOption.dataset.index);
+            
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            // Check if answer is correct
+            if (selectedIndex === quizData[currentQuestion].answer) {
+                score++;
+                scoreEl.textContent = score;
+            } else {
+                // Add to incorrect questions list
+                incorrectQuestions.push({
+                    question: quizData[currentQuestion].question,
+                    userAnswer: selectedIndex,
+                    correctAnswer: quizData[currentQuestion].answer,
+                    options: quizData[currentQuestion].options,
+                    explanation: quizData[currentQuestion].explanation,
+                    questionNumber: currentQuestion + 1
+                });
+            }
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Show next question
+        function showNextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show previous question
+        function showPreviousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // Show results
+        function showResults() {
+            quizContainer.style.display = 'none';
+            document.querySelector('.navigation').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            document.querySelector('.stats').style.display = 'none';
+            
+            finalScoreEl.textContent = score;
+            
+            // Performance message
+            const percentage = (score / quizData.length) * 100;
+            let message = '';
+            if (percentage >= 80) {
+                message = 'Excellent! You have a strong understanding of restrictive lung disease.';
+            } else if (percentage >= 60) {
+                message = 'Good job! You have a solid grasp of the material.';
+            } else if (percentage >= 40) {
+                message = 'Not bad! Review the material and try again.';
+            } else {
+                message = 'Keep studying! Review the lecture and try again.';
+            }
+            
+            performanceMessageEl.textContent = message;
+            resultsContainer.style.display = 'block';
+            
+            // Show review button only if there are incorrect answers
+            if (incorrectQuestions.length > 0) {
+                reviewBtn.style.display = 'inline-block';
+            } else {
+                reviewBtn.style.display = 'none';
+            }
+        }
+
+        // Show incorrect questions
+        function showIncorrectQuestions() {
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'block';
+            
+            let incorrectHTML = '';
+            incorrectQuestions.forEach((item, index) => {
+                const correctLetter = String.fromCharCode(65 + item.correctAnswer);
+                const userLetter = String.fromCharCode(65 + item.userAnswer);
+                
+                incorrectHTML += `
+                    <div class="review-question">
+                        <div class="review-question-number">Question ${item.questionNumber}</div>
+                        <div class="review-question-text">${item.question}</div>
+                        <div>Your answer: ${userLetter}) ${item.options[item.userAnswer]}</div>
+                        <div class="review-answer review-correct">Correct answer: ${correctLetter}) ${item.options[item.correctAnswer]}</div>
+                        ${item.explanation ? `<div class="review-explanation">${item.explanation}</div>` : ''}
+                    </div>
+                `;
+            });
+            
+            incorrectQuestionsList.innerHTML = incorrectHTML;
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            incorrectQuestions = [];
+            
+            // Re-randomize the quiz data when restarting
+            quizData = createRandomizedQuizData();
+            
+            quizContainer.style.display = 'block';
+            document.querySelector('.navigation').style.display = 'flex';
+            document.querySelector('.progress-container').style.display = 'block';
+            document.querySelector('.stats').style.display = 'flex';
+            resultsContainer.style.display = 'none';
+            reviewSection.style.display = 'none';
+            
+            showQuestion();
+            updateProgressBar();
+        }
+
+        // Initialize the quiz when the page loads
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
